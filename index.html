@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Echo Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="app-header">
+      <span class="wordmark">echo journal</span>
+      <select id="lang-select" class="lang-select" title="Speech recognition language">
+        <option value="en-US">English</option>
+        <option value="hi-IN">Hindi</option>
+        <option value="es-ES">Spanish</option>
+        <option value="fr-FR">French</option>
+      </select>
+    </header>
+
+    <main class="views">
+
+      <!-- CAPTURE VIEW -->
+      <section id="view-capture" class="view view-active">
+        <canvas id="waveform" width="320" height="120"></canvas>
+
+        <button id="mic-button" class="mic-button" aria-label="Start recording">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M19 11v1a7 7 0 0 1-14 0v-1M12 19v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <p id="status-line" class="status-line">Tap to talk.</p>
+
+        <div id="transcript-card" class="transcript-card hidden">
+          <div class="transcript-card-head">
+            <span id="confidence-note" class="confidence-note"></span>
+          </div>
+          <div id="transcript-text" class="transcript-text" contenteditable="true"></div>
+          <div class="transcript-tags" id="transcript-tags"></div>
+          <div class="transcript-actions">
+            <button id="discard-btn" class="btn btn-ghost">Discard</button>
+            <button id="save-btn" class="btn btn-primary">Save</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TIMELINE VIEW -->
+      <section id="view-timeline" class="view">
+        <h2 class="view-title">Timeline</h2>
+        <div id="timeline-list" class="timeline-list">
+          <p class="empty-note">Nothing captured yet. Talk to start one.</p>
+        </div>
+      </section>
+
+      <!-- PATTERNS VIEW -->
+      <section id="view-patterns" class="view">
+        <h2 class="view-title">This week</h2>
+        <div id="patterns-body" class="patterns-body">
+          <p class="empty-note">Patterns show up once you have a few entries.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="tab-bar">
+      <button class="tab-btn tab-active" data-view="capture">Capture</button>
+      <button class="tab-btn" data-view="timeline">Timeline</button>
+      <button class="tab-btn" data-view="patterns">Patterns</button>
+    </nav>
+
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
